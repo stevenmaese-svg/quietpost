@@ -1,0 +1,87 @@
+<article>
+  <h1>Set up Quietpost</h1>
+  <p>
+    Use desktop Chrome,
+    <a href="https://nodejs.org/">Node.js 24 or newer</a> and your own
+    <a href="https://dash.cloudflare.com/">Cloudflare account</a>. The tracking
+    service runs in your account. Cloudflare may charge for usage. Your pairing
+    file gives access to your tracking history, so keep it private.
+  </p>
+  <h2>1. Get the installer</h2>
+  <p>
+    Download <strong>Quietpost-1.7.0-self-host.zip</strong> from the
+    <a href="https://github.com/stevenmaese-svg/quietpost/releases/tag/v1.7.0"
+      >GitHub release</a
+    >. Extract it into a permanent private folder outside any shared or synced
+    drive. Keep existing installations separate.
+  </p>
+  <p>
+    The public release works without Google sign-in through Quietpost. Shared
+    Gmail sync is in testing. The extension is awaiting Chrome Web Store
+    publication.
+  </p>
+  <h2>2. Create your tracking service</h2>
+  <p>
+    On macOS, open <strong>Install Quietpost.command</strong>. Alternatively,
+    open a terminal in the extracted folder and run these commands in order.
+  </p>
+  <pre><code>npm ci
+npm run self-host</code></pre>
+  <p>
+    Sign in to Cloudflare, check the account name and confirm deployment. The
+    installer creates a public image endpoint, private D1 database and live
+    update relay. It also creates <code>quietpost-pairing.json</code>. Never
+    send that file or your installer folder to anyone.
+  </p>
+  <h2>3. Connect one copy in Chrome</h2>
+  <p>
+    <strong>Installing from source?</strong> Open
+    <code>chrome://extensions</code>, enable Developer mode, select
+    <strong>Load unpacked</strong> and choose the installer’s
+    <code>extension</code> folder. Keep the folder in place.
+  </p>
+  <p>
+    <strong>Already have the invited beta or store build?</strong> Skip Load
+    unpacked. Open Quietpost’s extension options. Use a separate Chrome profile
+    for testing if you already have a different edition.
+  </p>
+  <p>
+    Choose <strong>I have my pairing file</strong>. Select your new file, check
+    your Worker address, then choose <strong>Connect Worker</strong> and approve
+    access to that host.
+  </p>
+  <h2>4. Check a message</h2>
+  <p>
+    Refresh Gmail. The Tracking control beside Send starts on for supported
+    messages. Click it to skip a message. Use appropriate notice and obtain any
+    required consent. Try a message between two accounts you control. Wait at
+    least 15 seconds and load images in the receiving account. In Sent, select
+    the count beside the subject to inspect activity. Filters and image proxies
+    can affect the result.
+  </p>
+  <h2>5. Choose whether to sync Gmail</h2>
+  <p>
+    Open tracking works with sync off. If you use an invited build, sign in to
+    Chrome with your approved Gmail account, then open Quietpost in Gmail and
+    choose <strong>Gmail sync</strong> and <strong>Connect Gmail</strong>.
+    Review the read-only mailbox metadata permission. Choose
+    <strong>Sync now</strong> to check eligible conversations or
+    <strong>Disconnect</strong> to stop and clear local sync results.
+  </p>
+  <p>
+    For the independent source build, follow the
+    <a
+      href="https://github.com/stevenmaese-svg/quietpost#optional-gmail-sync-for-source-installations"
+      >separate OAuth instructions</a
+    >
+    if you want sync. Never enter a Google client secret.
+  </p>
+  <h2>Need help?</h2>
+  <p>
+    Read the <a href="/quietpost/privacy/">privacy and deletion details</a> or
+    <a href="https://github.com/stevenmaese-svg/quietpost/issues"
+      >report an issue</a
+    >. Remove addresses, subjects, credentials and tracking URLs before posting.
+    To share Quietpost, send the public release link.
+  </p>
+</article>

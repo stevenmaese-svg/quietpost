@@ -4,7 +4,9 @@
 
 See likely opens beside Gmail subjects and in conversations. Check the timeline to see which requests were filtered. Tracking uses a remote image, so it cannot establish who read a message. No link rewriting, application IP logging, location tracking or central Quietpost service.
 
-[Published releases](https://github.com/stevenmaese-svg/quietpost/releases) · [Privacy and retention](PRIVACY.md) · [License](LICENSE)
+[Website](https://vibeformance.com/quietpost/) · [Setup guide](https://vibeformance.com/quietpost/setup/) · [Published releases](https://github.com/stevenmaese-svg/quietpost/releases) · [Privacy and retention](PRIVACY.md) · [License](LICENSE)
+
+The public downloads support independent self-hosting. Shared Gmail sign-in is in testing for approved accounts. The Chrome Web Store listing is unpublished.
 
 ## Optional shared Gmail sync
 

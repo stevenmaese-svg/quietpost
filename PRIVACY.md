@@ -1,29 +1,55 @@
 # Quietpost privacy policy
 
-Version 1.7.0 · December 2026
+Version 1.7.0 · December 23, 2026
 
-Quietpost shows possible email opens and follow-up activity to the sender. It runs in desktop Chrome and connects to a Cloudflare deployment that the person installing it controls. The project maintainers operate no central account, tracking endpoint or analytics service for this edition.
+Vibeformance publishes Quietpost for Gmail, a Chrome extension that shows senders likely opens and follow-up activity. Each operator runs a separate tracking service in their own Cloudflare account. Vibeformance does not operate a central database of users’ email activity.
+
+## If you receive a tracked email
+
+A sender can include a small remote image in a message. Its URL contains the sender’s Worker hostname and a random identifier for that message. Your email app, a proxy or a security scanner may request the image. The sender can see when requests occurred and how Quietpost classified them. Multiple recipients or forwarded copies can share one identifier. A request cannot prove who read a message.
+
+You can block remote images in your mail app. To request an exclusion or deletion, contact the sender who operates the tracker. The sender controls the records in their Cloudflare account.
 
 ## What happens in Gmail
 
-Quietpost and the bundled InboxSDK run on mail.google.com. They use the active account, compose fields, recipients, subject, thread and message identifiers, draft status, visible messages and send confirmations to associate activity with the right message and display it. For a matched reply Quietpost checks up to 1,500 characters of unquoted text locally for a tracking opt-out. It does not save that text. The extension keeps account identifiers, subject and recipient labels, local message identifiers, times, tracking preferences, exclusions and activity in this Chrome profile. Treat access to an unlocked profile as access to its records.
+Quietpost and its bundled InboxSDK integration run on mail.google.com. They use the active account, compose fields, recipients, subject, thread and message identifiers, draft status, visible messages and send confirmations to match activity and show it in Gmail. For a matched reply, Quietpost examines up to 1,500 characters of unquoted text locally to detect an opt-out or possible delivery failure. It does not save that excerpt.
 
-Connecting the Worker turns tracking on by default for supported rich-text sends. The sender can switch it off beside Send, exclude recipients in Privacy, and enable a visible opt-out note. The sender is responsible for appropriate use, notices and obtaining any required consent. Quietpost leaves hyperlinks alone. It does not infer location or collect IP addresses in application code.
+The extension stores account identifiers, subject and recipient labels, local message identifiers, times, tracking preferences, exclusions and activity in the current Chrome profile. Anyone with access to an unlocked profile may be able to see these records.
+
+Connecting the Worker turns tracking on by default for supported rich-text sends. Senders can switch it off beside Send, exclude recipients in Privacy and enable a visible opt-out note. Senders are responsible for appropriate notice and any required consent. Quietpost leaves hyperlinks alone, does not use IP addresses for tracking and does not infer location.
 
 ## What reaches Cloudflare
 
-A tracked email includes a small remote image with a random per-message identifier and the sender’s Worker hostname. Mail clients, proxies or scanners may request it. The Worker classifies request headers in memory and stores only random IDs, request categories, sequence numbers and times, including registration and expiry, in the sender’s D1 database. It stores no raw user-agent strings. Up to 500 events are retained per message. Anyone with a copy of the image URL can trigger requests. An image request cannot prove a person read a message.
+The sender’s Worker processes request headers in memory. Its D1 database stores random message IDs, request categories, sequence numbers and timestamps for registration, sending, image requests and expiry. It retains up to 500 events per message. The Worker does not record raw user-agent strings or IP addresses in the database.
 
-The extension sends the owner key over HTTPS to the selected Worker to authorize registration, retrieval and deletion. Live notifications use short-lived tickets and a refresh signal. The extension keeps the key in local Chrome extension storage restricted to trusted extension contexts. Setup files on the operator’s computer contain the same key. They are sensitive and are not encrypted by Quietpost. Cloudflare processes network connections, which can include IP addresses, under its own [privacy policy](https://www.cloudflare.com/privacypolicy/). The supplied deployment disables Worker logs and tracing. Operators can modify their own deployments.
+The extension sends an owner key over HTTPS to the selected Worker to manage records. Live updates use short-lived tickets and a refresh signal. Chrome keeps the key in local extension storage restricted to trusted extension contexts. Private installer files on the operator’s computer contain the same key. Quietpost does not encrypt these files. Anyone with a copy can read or delete the tracking history.
 
-## Optional Google access
+Cloudflare processes network connections, which can include IP addresses, under its own [privacy policy](https://www.cloudflare.com/privacypolicy/). The supplied deployment disables Worker logs and tracing. Operators can modify their deployments.
 
-Gmail sync is off by default. The shared edition offers Vibeformance’s Quietpost OAuth application. Independent source users may supply their own Google client. The tracking-only edition has no Google sign-in. Connecting grants read-only access to Gmail metadata, including headers and labels across the mailbox. Quietpost limits its requests to the profile email address and eligible tracked messages and threads from the past 30 days. The extension verifies the mailbox and reads IDs, labels, dates and selected headers for eligible tracked conversations to match sent copies, replies and possible delivery failures. The requested headers include From, Subject, Message-ID, In-Reply-To, Auto-Submitted and Content-Type. Chrome manages the OAuth token. Google processes requests and may show aggregate API usage and errors to the application operator. The extension calls Google directly and retains only local associations, outcomes and timestamps. It does not request message bodies through the API or send Gmail API data or credentials to the tracking Worker. Sync runs approximately every five minutes while Chrome is running and eligible records exist. Disconnect in Gmail sync to remove local API observations and cached authorization. You can also [revoke Google access](https://myaccount.google.com/connections).
+## Optional Gmail API access
 
-Quietpost's use and transfer of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including its Limited Use requirements. Quietpost does not sell data or use it for ads, profiling or model training.
+Gmail sync starts off. The shared edition uses Vibeformance’s Quietpost OAuth application. Independent source users can supply their own Google client. The tracking-only build does not use Google OAuth.
 
-## Controls, retention and deletion
+If you connect, Google grants read-only access to metadata across your mailbox, including headers and labels. Quietpost requests the profile email address to verify the account. For eligible tracked conversations from the past 30 days, it checks message and thread IDs, labels, dates and selected headers to recognize sent copies, replies and possible delivery failures. Those headers are From, Subject, Message-ID, In-Reply-To, Auto-Submitted and Content-Type. Sync does not request message bodies or attachments through the API. It does not send or modify mail.
 
-Use **Stop and delete** on a tracked message to remove its record and stop recording future requests once deletion succeeds. The image in existing email copies remains. Confirmed server records expire after 30 days and are purged by a daily job. Unconfirmed reservations expire after five minutes. Local records are pruned during synchronization. Inactive profiles may retain cached copies longer. Settings, account lists, the connection and exclusions can persist until removed. Removing the extension clears local extension storage. It does not remove the deployment, installer files or server history. To retire an installation, remove the Worker and D1 database in your Cloudflare account and securely remove your local setup files and backups. Hosting providers may retain backups under their own policies.
+Chrome manages the OAuth token. The extension contacts Google directly and keeps message associations, status, check times and outcomes locally. It never sends Gmail API data or Google credentials to the tracking Worker or Vibeformance. Google processes these requests and may show the application operator aggregate usage and error metrics. Checks run about every five minutes while Chrome is running and eligible records exist.
 
-Recipients should contact the sender to request deletion or exclusion. For project questions, use the [project issue tracker](https://github.com/stevenmaese-svg/quietpost/issues). Never post correspondence, account details, credentials, pairing files or tracking URLs in a public issue.
+Choose **Disconnect** in Gmail sync to stop checks and remove local API observations and cached authorization. You can also [revoke access in your Google Account](https://myaccount.google.com/connections). This is separate from deleting tracking history.
+
+## Limited use
+
+Quietpost uses and transfers information received from Google APIs in accordance with the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including its Limited Use requirements.
+
+Quietpost uses and transfers user data in accordance with the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/policies#user-data), including its Limited Use requirements. Quietpost does not sell user data or use it for advertising, profiling or training AI models.
+
+## Retention and deletion
+
+Use **Stop and delete** on a tracked message to delete its record and prevent future event recording once deletion succeeds. The image remains in existing email copies. Confirmed records expire after 30 days. Unconfirmed reservations expire after five minutes. A daily cleanup removes expired server records. Local records are pruned during synchronization, so inactive profiles may retain cached copies longer.
+
+Settings, account lists, the connection and exclusions can persist until removed. Uninstalling the extension clears local extension storage. The Cloudflare deployment, server history and private installer files remain. To retire an installation, remove its Worker and D1 database from your Cloudflare account and securely remove local setup files and backups. Providers may retain backups under their own policies.
+
+## Website and contact
+
+These Quietpost pages use locally hosted assets. The example messages are fictional. The example runs in your browser without account access or tracking requests. Hosting providers process ordinary web requests when you visit.
+
+For privacy questions, contact [Vibeformance](https://vibeformance.com/). For software issues, use the [public issue tracker](https://github.com/stevenmaese-svg/quietpost/issues). Never post correspondence, account details, credentials, pairing files or tracking URLs in a public issue.

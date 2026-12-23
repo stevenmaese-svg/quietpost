@@ -1,84 +1,57 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Quietpost for Gmail · Vibeformance</title>
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="icon" href="icon.png" />
-  </head>
-  <body>
-    <header>
-      <a class="brand" href="./"
-        ><img src="icon.png" alt="" width="36" height="36" />Quietpost</a
-      >
-      <nav>
-        <a href="privacy.html">Privacy</a
-        ><a href="https://github.com/stevenmaese-svg/quietpost">GitHub ↗</a>
-      </nav>
-    </header>
-    <main>
-      <section class="hero">
-        <div>
-          <small>VIBEFORMANCE &nbsp; / &nbsp; CHROME EXTENSION</small>
-          <h1>See likely opens<br />in Gmail.</h1>
-          <p>
-            Quietpost shows activity beside each subject. Run the tracking
-            service in your own Cloudflare account and keep message details in
-            your browser.
-          </p>
-          <a
-            class="cta"
-            href="https://github.com/stevenmaese-svg/quietpost#install-from-source"
-            >Set up Quietpost ↗</a
-          >
-        </div>
-        <div class="demo" aria-label="Example of how Quietpost counts appear">
-          <div class="top">Sent <span>Example activity</span></div>
-          <div><b>2</b> Spring collection brief <time>11:24 AM</time></div>
-          <div><b class="one">1</b> Workshop details <time>9:10 AM</time></div>
-          <div>
-            <b class="zero">0</b> Updated floor plan <time>8:30 AM</time>
-          </div>
-          <p>
-            Open a count to review the timeline and see which requests were
-            filtered.
-          </p>
-        </div>
-      </section>
-      <section class="details">
-        <div>
-          <h2>What the numbers mean</h2>
-          <p>
-            Each tracked message contains a small remote image. A request can
-            suggest an open. Proxies, automated scans and blocked images can
-            distort the count. You can switch tracking off beside Send or
-            exclude recipients.
-          </p>
-        </div>
-        <div>
-          <h2>Optional Gmail sync</h2>
-          <p>
-            Connect your Google account to check for replies and possible
-            delivery failures on tracked conversations. The Gmail API supplies
-            read-only metadata directly to Chrome. Sync stays off until you opt
-            in. Shared access is limited to invited testers during testing.
-          </p>
-        </div>
-        <div>
-          <h2>Hosting and privacy</h2>
-          <p>
-            Setup requires desktop Chrome, Node.js and a Cloudflare account.
-            Cloudflare charges may apply. Quietpost leaves links alone and does
-            not log IP addresses in the application. Message labels and Google
-            credentials stay out of the tracking service.
-          </p>
-        </div>
-      </section>
-    </main>
-    <footer>
-      Quietpost by Vibeformance <a href="privacy.html">Privacy policy</a
-      ><a href="https://github.com/stevenmaese-svg/quietpost/issues">Support</a>
-    </footer>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quietpost for Gmail · Vibeformance</title>
+<meta name="description" content="See likely opens in Gmail with a self-hosted Chrome extension. Check replies with optional Gmail sync.">
+<link rel="canonical" href="https://vibeformance.com/quietpost/">
+<link rel="icon" href="/quietpost/icon.png">
+<link rel="stylesheet" href="/quietpost/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="/quietpost/"><img src="/quietpost/icon.png" alt="" width="36" height="36">Quietpost</a>
+<nav aria-label="Main"><a href="/quietpost/setup/">Setup</a><a href="/quietpost/privacy/">Privacy</a><a href="https://github.com/stevenmaese-svg/quietpost">GitHub <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a></nav>
+</header>
+<main id="main">
+<section class="hero">
+<div class="intro">
+<h1>See likely opens<br>right in <em>Gmail.</em></h1>
+<p>Quietpost adds a small count beside each subject. Keep message details in Chrome and host the tracking service in your own Cloudflare account.</p>
+<a class="cta" href="/quietpost/setup/">Set up Quietpost <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<p class="edition">Open source for desktop Chrome · By Vibeformance</p>
+</div>
+<div class="sample">
+<fieldset class="demo">
+<legend class="visually-hidden">Choose an example sent email to view its activity</legend>
+<div class="top"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3 22 12 3 21 6 12Z M6 12h15"/></svg>Sent<span>Interactive example</span></div>
+<input class="visually-hidden" type="radio" id="brief" name="mail" checked>
+<label for="brief"><b>2</b>Spring collection brief<time>11:24 AM</time></label>
+<input class="visually-hidden" type="radio" id="workshop" name="mail">
+<label for="workshop"><b class="one">1</b>Workshop details<time>10:15 AM</time></label>
+<input class="visually-hidden" type="radio" id="floor" name="mail">
+<label for="floor"><b class="zero">0</b>Updated floor plan<time>8:30 AM</time></label>
+<div class="history">
+<div class="brief"><strong>2 likely opens</strong><span>11:38 AM and 1:42 PM</span></div>
+<div class="workshop"><strong>1 likely open</strong><span>10:50 AM</span></div>
+<div class="floor"><strong>No likely opens</strong><span>1 automated request filtered</span></div>
+</div>
+</fieldset>
+<p class="caption">Select a message to see its sample activity.</p>
+</div>
+</section>
+<section class="details" aria-labelledby="counts">
+<h2 id="counts">What the numbers mean</h2>
+<div><p>A small image loads when a mail app requests it. Quietpost filters common automated requests and shows the remaining signals next to the subject. A count can’t prove someone read your message. Image blocking, caching and automatic downloads can all affect it.</p>
+<p>After you connect your Worker, tracking starts on for supported messages. Switch it off beside Send, exclude individual recipients or add a visible opt-out note. Quietpost leaves links alone and doesn’t use IP addresses to track recipients.</p></div>
+<h2>Optional Gmail sync</h2>
+<div><p>Want to check for replies and possible delivery failures while your Gmail tab is closed? Enable Gmail sync to let Quietpost check the headers and labels of tracked conversations. The Gmail API grants read-only mailbox metadata access. Sync stays off until you connect, and the results stay in Chrome.</p>
+<p>The shared Google app is currently limited to invited testers. The public source edition supports your own Google client. You can track opens without either.</p><a href="/quietpost/privacy/">Read the privacy policy</a></div>
+<h2>Host your own tracker</h2>
+<div><p>Use desktop Chrome, Node.js 24 or newer and your own Cloudflare account. The installer creates a Worker, a D1 database and a live update relay. Cloudflare usage limits and charges may apply.</p><a href="/quietpost/setup/">Follow the setup guide</a></div>
+</section>
+</main>
+<footer><span>Quietpost by <a href="https://vibeformance.com/">Vibeformance</a></span><a href="/quietpost/setup/">Setup</a><a href="/quietpost/privacy/">Privacy policy</a><a href="https://github.com/stevenmaese-svg/quietpost/issues">Support</a></footer>
+</body></html>
