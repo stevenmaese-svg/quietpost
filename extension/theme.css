@@ -1,0 +1,36 @@
+/* Keep these variables on Quietpost elements, including our shadow hosts. */
+:where(
+  html.qp-activity,
+  .qp-track,
+  .qp-receipt,
+  .qp-launch,
+  .qp-opens,
+  .qp-panel,
+  .qp-details
+) {
+  --qp-ink: #132b4b;
+  --qp-muted: #526681;
+  --qp-line: #dce6f3;
+  --qp-border: #bbd2f4;
+  --qp-surface: #f5f8fd;
+  --qp-soft: #e7f1ff;
+  --qp-blue: #1963d2;
+  --qp-deep: #114ba8;
+  --qp-zero: #c7333e;
+  --qp-one: #107943;
+  --qp-zero-soft: #ffebed;
+  --qp-one-soft: #e3f7eb;
+}
+
+:is(.qp-opens, .qp-receipt, .qp-activity [data-qp-count]) {
+  --qp-count: var(--qp-blue);
+  --qp-tint: var(--qp-soft);
+}
+:is(.qp-opens, .qp-receipt, .qp-activity [data-qp-count])[data-qp-count="0"] {
+  --qp-count: var(--qp-zero);
+  --qp-tint: var(--qp-zero-soft);
+}
+:is(.qp-opens, .qp-receipt, .qp-activity [data-qp-count])[data-qp-count="1"] {
+  --qp-count: var(--qp-one);
+  --qp-tint: var(--qp-one-soft);
+}

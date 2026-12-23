@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" class="qp-activity">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quietpost · Set up tracking</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="setup.css" />
+    <script type="module" src="setup.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="icon.png" alt="" width="36" height="36" /> Quietpost
+      </div>
+      <a
+        href="https://github.com/stevenmaese-svg/quietpost/blob/main/PRIVACY.md"
+        target="_blank"
+        rel="noreferrer"
+        >Privacy policy ↗</a
+      >
+    </header>
+    <main>
+      <aside>
+        <div class="kicker">Gmail &nbsp; / &nbsp; Self-hosted</div>
+        <h1>Your mail.<br />Your data.</h1>
+        <p>
+          See likely opens in Gmail, with the activity history in your
+          Cloudflare account.
+        </p>
+        <ol id="steps" aria-label="Setup progress">
+          <li aria-current="step">Deploy your Worker</li>
+          <li>Connect this profile</li>
+          <li>Open Gmail</li>
+        </ol>
+      </aside>
+      <article>
+        <section id="deploy">
+          <h2 tabindex="-1">Set up Cloudflare</h2>
+          <p>
+            Use a computer with
+            <a href="https://nodejs.org/" rel="noreferrer" target="_blank"
+              >Node.js 24+</a
+            >
+            and a
+            <a
+              href="https://dash.cloudflare.com/"
+              target="_blank"
+              rel="noreferrer"
+              >Cloudflare account</a
+            >. Cloudflare usage limits and charges may apply.
+          </p>
+          <ol class="instructions">
+            <li>
+              Extract the
+              <a
+                href="https://github.com/stevenmaese-svg/quietpost/releases/tag/v1.6.0"
+                target="_blank"
+                rel="noreferrer"
+                >Quietpost source ZIP</a
+              >
+              into a private folder.
+            </li>
+            <li>
+              On Mac, open <b>Install Quietpost.command</b>. Or run these
+              commands in the extracted folder.
+              <pre><code>npm ci
+npm run self-host</code></pre>
+            </li>
+            <li>
+              Sign in, select your account and confirm deployment. The installer
+              creates a Worker, a D1 database and a live update relay.
+            </li>
+          </ol>
+          <div class="actions">
+            <button id="next">I have my pairing file <span>→</span></button>
+          </div>
+        </section>
+        <section id="pair" hidden>
+          <h2 tabindex="-1">Connect this profile</h2>
+          <p>
+            Choose <b>quietpost-pairing.json</b> from your installer folder.
+            Only use a file you generated yourself. Anyone with a copy can read
+            or delete your tracking history.
+          </p>
+          <label for="file">Private pairing file</label>
+          <input type="file" id="file" accept=".json,application/json" />
+          <p id="target"></p>
+          <div class="notice">
+            Connecting turns on a tracking pixel by default for supported Gmail
+            messages. You can turn it off beside Send. Your Worker receives
+            random IDs, request times and filter categories. Gmail labels and
+            recipients stay in Chrome. No IP or link tracking.
+          </div>
+          <div class="actions">
+            <button id="back" class="secondary">Back</button
+            ><button id="connect" disabled>Connect Worker</button>
+          </div>
+        </section>
+        <section id="ready" hidden>
+          <h2 tabindex="-1">Your Worker is connected</h2>
+          <p id="host"></p>
+          <p>
+            Refresh any Gmail tabs you already have open. Look for
+            <b>✓ Tracking</b> beside Send. Click it to skip tracking on that
+            message.
+          </p>
+          <div class="notice">
+            A pixel request suggests a possible open. Image blocking, caching
+            and automated downloads can affect counts.
+          </div>
+          <p id="optional">
+            Optional background Gmail sync requires the unpacked source edition
+            and your own Google OAuth client. Open tracking works without it.
+          </p>
+          <div class="actions">
+            <button id="replace" class="secondary">Update key</button
+            ><a
+              class="primary"
+              href="https://mail.google.com/"
+              target="_blank"
+              rel="noreferrer"
+              >Open Gmail ↗</a
+            >
+          </div>
+          <a href="activity.html">View activity</a>
+        </section>
+        <p role="status" id="status" aria-live="polite"></p>
+      </article>
+    </main>
+    <footer>
+      Quietpost 1.6.0 &nbsp; · &nbsp; Keep your setup folder private.
+    </footer>
+  </body>
+</html>

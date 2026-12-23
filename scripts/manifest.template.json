@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Quietpost for Gmail",
+  "description": "Self-hosted email open indicators in Gmail. Connect your own Cloudflare Worker. No IP or link tracking.",
+  "version": "1.6.0",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "storage",
+    "scripting",
+    "alarms",
+    "notifications",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://mail.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "inboxsdk.js",
+        "integration.js",
+        "rows.js",
+        "gmail.js"
+      ],
+      "css": [
+        "theme.css",
+        "gmail.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "icons": {
+    "128": "icon.png"
+  },
+  "action": {
+    "default_title": "Open Quietpost activity",
+    "default_icon": "icon.png"
+  },
+  "optional_host_permissions": [
+    "https://*.workers.dev/*"
+  ],
+  "options_ui": {
+    "page": "setup.html",
+    "open_in_tab": true
+  }
+}

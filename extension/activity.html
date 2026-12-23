@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" class="qp-activity">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quietpost · Gmail activity</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="activity.css" />
+    <script src="activity.js" type="module"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="icon.png" alt="" width="36" height="36" /> Quietpost
+      </div>
+      <div class="tools">
+        <select id="account" aria-label="Gmail account"></select>
+        <span role="status" id="syncState">Connecting…</span
+        ><button id="sync">Refresh</button><button id="gmail">Gmail sync</button
+        ><button id="privacy">Privacy</button
+        ><button id="settings">Alerts</button>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <div class="eyebrow">Gmail &nbsp; / &nbsp; Last 30 days</div>
+          <h1>Message activity</h1>
+        </div>
+        <p>
+          Image requests are clues. Preloading, caching and blocked images can
+          hide or mimic a read.
+        </p>
+      </div>
+      <section id="stats" aria-label="Message totals"></section>
+      <section id="inbox">
+        <div class="list">
+          <div class="search">
+            <input
+              id="search"
+              placeholder="Find a subject or recipient"
+              aria-label="Find a subject or recipient"
+              type="search"
+            />
+            <select id="filter" aria-label="Filter activity">
+              <option value="">All messages</option>
+              <option>Likely open</option>
+              <option>Uncertain</option>
+              <option>Filtered</option>
+              <option>No signal</option>
+              <option>Sync pending</option>
+            </select>
+          </div>
+          <div id="messages"></div>
+        </div>
+        <div id="detail"></div>
+      </section>
+      <footer>
+        Message labels stay in this Chrome profile. Only random IDs, event times
+        and filter categories go to your Worker.
+      </footer>
+    </main>
+    <dialog id="mailSettings" aria-labelledby="mailTitle">
+      <div class="row">
+        <h2 id="mailTitle">Gmail sync</h2>
+        <strong id="mailBadge">Off</strong>
+      </div>
+      <p id="mailAccount"></p>
+      <p>
+        Check tracked threads for replies and possible delivery failures every
+        five minutes while Chrome runs. This won’t change open counts.
+      </p>
+      <p>
+        Google grants read-only access to mailbox headers and labels. Quietpost
+        checks your account and tracked threads directly with Google. Results
+        stay in this Chrome profile.
+      </p>
+      <div id="mailInfo" role="status"></div>
+      <div id="mailSetup">
+        <p>
+          Optional sync needs your own Google OAuth client and the unpacked
+          <a
+            href="https://github.com/stevenmaese-svg/quietpost#optional-gmail-sync-for-source-installations"
+            target="_blank"
+            rel="noreferrer"
+            >source edition</a
+          >. Follow these steps in that edition only. The store package supports
+          open tracking without Google authorization.
+        </p>
+        <ol>
+          <li>
+            Enable the
+            <a
+              href="https://console.cloud.google.com/apis/library/gmail.googleapis.com"
+              target="_blank"
+              rel="noreferrer"
+              >Gmail API</a
+            >
+            and configure Google Auth Platform.
+          </li>
+          <li>
+            Create a
+            <a
+              href="https://console.cloud.google.com/auth/clients"
+              target="_blank"
+              rel="noreferrer"
+              >Chrome Extension client</a
+            >
+            for this extension ID <code id="extensionId"></code>
+          </li>
+          <li>
+            Run <b>Configure Gmail Sync.command</b> in the Quietpost folder, or
+            use <code>npm run gmail-client</code>. Enter only the client ID.
+          </li>
+          <li>Reload the extension and refresh Gmail.</li>
+        </ol>
+      </div>
+      <details id="mailDetails">
+        <summary>Gmail sync privacy and data use</summary>
+        <p>
+          Quietpost verifies your email address and compares sender, subject,
+          message and reply IDs, timestamps, labels, content type and automation
+          headers to identify replies and delivery failures. Sync never requests
+          message bodies or attachments.
+        </p>
+        <p>
+          Only matching IDs, outcome times and sync status are retained locally.
+          Message results expire with their tracked records after 30 days.
+          Quietpost sends no Google credentials or Gmail data to the tracking
+          server. It does not sell this information or use it for advertising.
+        </p>
+        <p>
+          Chrome manages access tokens. Sync results stay in this profile. You
+          can connect one Gmail account per Chrome profile. Disconnect clears
+          local API results and cached access. You can also
+          <a
+            href="https://myaccount.google.com/connections"
+            target="_blank"
+            rel="noreferrer"
+            >revoke access at Google</a
+          >.
+        </p>
+        <p>
+          Quietpost’s use of Google API data follows the
+          <a
+            href="https://developers.google.com/terms/api-services-user-data-policy"
+            target="_blank"
+            rel="noreferrer"
+            >Google API Services User Data Policy</a
+          >, including its Limited Use requirements.
+        </p>
+      </details>
+      <div class="tools">
+        <button id="mailDisconnect" class="danger" hidden>Disconnect</button>
+        <button id="mailDone">Done</button>
+        <button id="mailRun" class="primary" hidden>Sync now</button>
+        <button id="mailConnect" class="primary" hidden>Connect Gmail</button>
+      </div>
+    </dialog>
+    <dialog id="controls">
+      <h2>Recipient privacy</h2>
+      <p id="owner"></p>
+      <p>
+        Quietpost skips the entire email if anyone in To, Cc or Bcc is excluded.
+        This applies to future sends in this Chrome profile.
+      </p>
+      <form id="add" class="tools">
+        <input
+          required
+          type="email"
+          placeholder="name@example.com"
+          aria-label="Exclude email address"
+          id="address"
+        />
+        <button class="primary">Exclude</button>
+      </form>
+      <div id="excluded" aria-live="polite"></div>
+      <label
+        ><input type="checkbox" id="footer" /> Include an opt-out note in
+        tracked emails</label
+      >
+      <p>Prefer no open tracking? Reply with “stop tracking”.</p>
+      <p>
+        Expand a matching reply in Gmail to apply the opt-out. You can also add
+        the address here.
+      </p>
+      <div class="tools"><button id="done">Done</button></div>
+    </dialog>
+    <dialog id="options">
+      <form method="dialog">
+        <h2>Desktop alerts</h2>
+        <p>
+          Live updates fall back to periodic checks. Alerts wait at least 15
+          seconds for filtering. Titles and recipients stay private.
+        </p>
+        <label
+          >Notify me about<select id="alerts">
+            <option value="off">Nothing</option>
+            <option value="likely">Likely opens only</option>
+            <option value="all">Likely and uncertain requests</option>
+            <option value="return">Likely opens after a quiet period</option>
+          </select></label
+        >
+        <label
+          >Minimum gap per message<select id="cooldown">
+            <option value="0">No delay</option>
+            <option value="15">15 minutes</option>
+            <option value="60">1 hour</option>
+            <option value="1440">1 day</option>
+          </select></label
+        >
+        <label
+          >Quiet period<select id="quietDays">
+            <option value="1">1 day</option>
+            <option value="3">3 days</option>
+            <option value="7">7 days</option>
+            <option value="14">14 days</option>
+          </select></label
+        >
+        <div class="tools">
+          <button value="cancel">Cancel</button
+          ><button class="primary" value="save">Save settings</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="remove">
+      <form method="dialog">
+        <h2>Stop tracking?</h2>
+        <p>
+          This deletes the local record and its server history. Future requests
+          for this pixel will be ignored.
+        </p>
+        <div class="tools">
+          <button value="cancel">Cancel</button
+          ><button class="danger" value="delete">Stop and delete</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,158 @@
+button.qp-track,
+button.qp-receipt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  white-space: nowrap;
+  cursor: pointer;
+  font:
+    500 13px/1.2 "Google Sans",
+    Arial,
+    sans-serif;
+  border-radius: 18px;
+  margin: 0 6px;
+  border: 1px solid var(--qp-border);
+  color: var(--qp-deep);
+  background: #fff;
+  padding: 7px 12px;
+}
+button.qp-track[aria-pressed="true"],
+button.qp-track:hover,
+button.qp-receipt:hover {
+  background: var(--qp-soft);
+  border-color: var(--qp-border);
+  color: var(--qp-deep);
+}
+button.qp-receipt {
+  font-size: 12px;
+  margin: 10px 0;
+  padding: 5px 10px;
+}
+button.qp-track:focus-visible,
+button.qp-receipt:focus-visible,
+button.qp-launch:focus-visible {
+  outline: 2px solid var(--qp-blue);
+  outline-offset: 2px;
+}
+button.qp-launch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  font:
+    500 13px/1.2 "Google Sans",
+    Arial,
+    sans-serif;
+  color: var(--qp-deep);
+  background: var(--qp-surface);
+  border: 1px solid var(--qp-border);
+  border-radius: 24px;
+  cursor: pointer;
+  vertical-align: middle;
+  align-self: center;
+  margin: 0 2px 0 10px;
+  padding: 9px 14px;
+  gap: 8px;
+  white-space: nowrap;
+}
+button.qp-launch::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--qp-blue);
+}
+button.qp-launch:hover,
+button.qp-launch[aria-expanded="true"],
+button.qp-receipt[aria-expanded="true"] {
+  background: var(--qp-soft);
+}
+button.qp-launch.qp-float {
+  position: fixed;
+  bottom: 18px;
+  left: 10px;
+  z-index: 99;
+  box-shadow: 0 2px 8px #132b4b14;
+}
+.qp-panel {
+  position: fixed;
+  top: 68px;
+  right: 14px;
+  bottom: 14px;
+  width: min(395px, calc(100vw - 28px));
+  z-index: 2147483646;
+  display: block;
+}
+.qp-result {
+  clear: both;
+  display: block;
+  text-align: left;
+}
+.qp-details[hidden] {
+  display: none !important;
+}
+button.qp-receipt {
+  white-space: normal;
+  text-align: left;
+}
+
+button.qp-receipt[data-qp-count] {
+  color: var(--qp-count);
+  background: var(--qp-tint);
+  border-color: color-mix(in srgb, var(--qp-count) 30%, white);
+}
+button.qp-receipt[data-qp-count]:is(:hover, [aria-expanded="true"]) {
+  border-color: var(--qp-count);
+}
+
+/* Use the gap after the sender to keep narrow split-view subjects readable. */
+tr.zA > td.yX:has(+ td.a4W > button.qp-opens) {
+  padding-inline-end: 12px;
+}
+button.qp-opens {
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  min-inline-size: 14px;
+  block-size: 18px;
+  font:
+    500 12px/18px "Google Sans",
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  white-space: nowrap;
+  padding: 0 3px;
+  margin: 0;
+  margin-inline-end: 5px;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  background: var(--qp-count);
+  color: white;
+  position: relative;
+  z-index: 1;
+}
+button.qp-opens[data-state="pending"] {
+  background: #e9ecf1;
+  color: #525964;
+}
+button.qp-opens[data-state="uncertain"]::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -2px;
+  inset-inline-end: -2px;
+  height: 5px;
+  width: 5px;
+  border: 1px solid white;
+  border-radius: 50%;
+  background: #c37a00;
+}
+button.qp-opens:is(:focus-visible, :hover) {
+  outline: 2px solid var(--qp-blue);
+  outline-offset: 1px;
+}
