@@ -1,16 +1,22 @@
 # Quietpost for Gmail
 
-**1.6.0 · Self-hosted Chrome extension · MIT**
+**1.7.0 · Self-hosted Chrome extension · MIT**
 
 See likely opens beside Gmail subjects and in conversations. Check the timeline to see which requests were filtered. Tracking uses a remote image, so it cannot establish who read a message. No link rewriting, application IP logging, location tracking or central Quietpost service.
 
-[Download 1.6.0](https://github.com/stevenmaese-svg/quietpost/releases/tag/v1.6.0) · [Privacy and retention](PRIVACY.md) · [License](LICENSE)
+[Published releases](https://github.com/stevenmaese-svg/quietpost/releases) · [Privacy and retention](PRIVACY.md) · [License](LICENSE)
+
+## Optional shared Gmail sync
+
+In a shared build, choose **Quietpost → Gmail sync → Connect Gmail** in Gmail after pairing your Worker. Approve the Gmail API host and read-only metadata permission if you want reply and delivery checks. You do not need your own Google Cloud project for that edition. Use the Chrome profile signed in to the same Google account as Gmail. **Sync now** checks eligible tracked messages and reports progress. **Disconnect** clears local API results and stops checks. You can also [revoke the grant at Google](https://myaccount.google.com/connections).
+
+While the Vibeformance Google app is in External testing, only designated test users can authorize and Gmail grants normally expire after seven days. A user may need Workspace administrator approval. No store publication or OAuth verification is implied by this version. If you decline, open tracking works independently.
 
 ## Install from source
 
 Use desktop Chrome, [Node.js 24 or newer](https://nodejs.org/) and your own [Cloudflare account](https://dash.cloudflare.com/). Each installation needs a public workers.dev image endpoint. Cloudflare limits and charges may apply. A single deployment is for one trusted operator. Give each person their own deployment.
 
-1. Download and extract **Quietpost-1.6.0-self-host.zip** to a permanent private folder outside shared or synced storage. Keep older installations in separate folders. Never copy the new build over an existing configured extension.
+1. Download and extract the **self-host ZIP** for your release to a permanent private folder outside shared or synced storage. Keep older installations in separate folders. Never copy the new build over an existing configured extension.
 2. On macOS open **Install Quietpost.command**. Alternatively run the following in a terminal in the extracted folder on any supported system.
 
 ```sh
@@ -19,7 +25,7 @@ npm run self-host
 ```
 
 3. Sign in to Cloudflare if prompted. Confirm the account name before typing **yes**. The installer builds the extension and provisions a randomly named Worker, D1 database and Durable Object for live updates. Use the original folder and account to resume an interrupted deployment. If needed, enable workers.dev in the Cloudflare dashboard.
-4. In Chrome open `chrome://extensions`, enable **Developer mode**, select **Load unpacked**, and choose the extracted project's **extension** subfolder. Pin Quietpost. If you already installed the universal extension package, open its Options instead. Use only one copy of Quietpost per profile.
+4. In Chrome open `chrome://extensions`, enable **Developer mode**, select **Load unpacked**, and choose the extracted project's **extension** subfolder. Pin Quietpost. For an existing shared build, skip Load unpacked and open its Options instead. Use only one copy of Quietpost per profile.
 5. In the setup tab choose **I have my pairing file**. Select **quietpost-pairing.json** from the project root. Verify your own Worker address, choose **Connect Worker** and approve access to that host. Quietpost checks the owner key and database, then sets a rule to block your own direct Gmail image loads.
 6. Open Gmail or refresh existing tabs. To test, send a message to a second mailbox you control, wait at least 15 seconds and load images there. See the limitations below. Use tracking only with any required notice and consent.
 
@@ -28,7 +34,8 @@ npm run self-host
 ## Installation choices
 
 - **Self-host ZIP** includes the complete source and installer. It supports optional Gmail API sync through your own Google project.
-- **Universal Chrome ZIP** contains the extension only. Extract and load the folder as an unpacked extension for testing. It uses the same pairing file. It has no shared Google OAuth client and requires the source installer to provision hosting. It must be uploaded as a ZIP for Chrome Web Store review. Installation from the store depends on publication.
+- **Chrome ZIP** is an independent tracking-only build for users who do not want the Google integration.
+- **Store build** is for the registered Chrome Web Store item only. A different extension ID disables shared sync. **Beta** packages, when supplied, are for invited testers using Load unpacked in a separate Chrome profile. Both use the same self-hosted installer. Keep the pairing file private and run only one edition per profile.
 - **Existing 1.5.0 users** can keep using their existing setup. This release does not read legacy bundled credentials or migrate local history. Use a separate Chrome profile to try the new build. Do not run both in the same Gmail tab.
 - **Updating a 1.6 installation** requires keeping the unpacked extension path, original deployment configuration and pairing file. Rebuild in place with `npm ci` and `npm run build`, reload the extension and refresh Gmail. The Options page can update a key for the same Worker. Another Worker requires another Chrome profile.
 
@@ -125,12 +132,19 @@ npm run build
 npm test
 npx playwright install chromium
 npm run browser
+npm run test:shared
 npm run integration
 npm run package
 ```
 
 The browser tests use disposable Chrome profiles with sample data and simulated Gmail and permission prompts. Integration runs the packaged code with a temporary permission grant and local test routing through Miniflare, D1 and a Durable Object. No email or deployment is required. For a separate remote diagnostic, `TEST_LIVE=1 node tests/live.js` registers a synthetic ID against your paired deployment, checks the relay and requests deletion afterward.
 
-The package command uses an explicit file list and generates a clean manifest even if a developer has configured a local Google client. Only publish the generated Chrome ZIP and a clean source archive. The bundled InboxSDK has its [own license](extension/InboxSDK-LICENSE.txt). If you create a different application, register your own InboxSDK app ID.
+The default package command uses an explicit file list and generates a clean manifest even if a developer has configured a local Google client. Only publish the generated Chrome ZIP and a clean source archive. The bundled InboxSDK has its [own license](extension/InboxSDK-LICENSE.txt). If you create a different application, register your own InboxSDK app ID.
 
 For installation problems, check that Node.js is current, the selected Cloudflare account matches the original deployment, and the pairing file came from that installation. The setup wizard only accepts HTTPS production addresses of the form `https://worker.subdomain.workers.dev`. Use Options to reauthorize after removing a host permission. If a key leaks, rotate the Worker owner key, replace the local secret and pairing file, and update the key in every trusted profile.
+
+## Building a shared release
+
+The release maintainer can enter public IDs using `npm run configure:shared -- store` or `npm run configure:shared -- beta`. Packaging uses `npm run package:store` for the store ZIP and `npm run package:beta` for unpacked testing. Each reads only `scripts/store-oauth.json` or `scripts/beta-oauth.json`, respectively. These files have exactly three public fields. Use the Chrome Extension OAuth client ID for `clientId`, its matching 32-letter Chrome item ID for `extensionId`, and the base64 DER public key for `publicKey`. The store may use null for the public key. Never supply a private key or Google client secret. Shared packaging fails if configuration is absent. It never substitutes a local source client. Run `node tests/shared-browser.js beta` and `node tests/shared-browser.js store` on the built packages. Store checks intentionally load an unpacked copy at a different ID and assert it cannot initiate Google authorization. Use the actual registered item for live authorization.
+
+Forks should create a separate Google project, update the public project number guard in `scripts/shared.js`, and use their own Chrome item and branding. Keep authorization and all Gmail API data local to each browser.

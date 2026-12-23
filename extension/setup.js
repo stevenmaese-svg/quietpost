@@ -1,3 +1,4 @@
+import { oauthState } from "./oauth.js";
 import { validatePair, workerAccess } from "./pairing.js";
 const $ = (id) => document.getElementById(id);
 const steps = ["deploy", "pair", "ready"];
@@ -113,7 +114,11 @@ $("connect").onclick = async () => {
     $("connect").disabled = !selected;
   }
 };
-if (chrome.runtime.getManifest().oauth2)
+const oauth = oauthState(chrome.runtime);
+if (oauth.wrongId)
   $("optional").textContent =
-    "Optional Gmail sync is configured. Open Gmail, then select Quietpost → Gmail sync to connect your account.";
+    "This copy has a different extension ID. Use the official build for optional Gmail sync. Open tracking is available.";
+else if (oauth.configured)
+  $("optional").textContent =
+    "Gmail sync is off by default. To check for replies and delivery failures, open Gmail and choose Quietpost → Gmail sync → Connect Gmail.";
 init().catch(() => report(errors.failed, true));

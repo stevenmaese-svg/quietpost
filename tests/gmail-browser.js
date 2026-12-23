@@ -27,6 +27,7 @@ try {
     "theme.css",
     "filter.js",
     "gmail-sync.js",
+    "oauth.js",
     "gmail-api.js",
     "live.js",
     "icon.png",

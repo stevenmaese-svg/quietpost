@@ -26,6 +26,7 @@ for (const file of [
   "live.js",
   "gmail-api.js",
   "gmail-sync.js",
+  "oauth.js",
   "rows.js",
   "activity.js",
   "activity.css",

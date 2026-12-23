@@ -12,7 +12,7 @@ import {
   renameSync,
 } from "node:fs";
 import { join, resolve } from "node:path";
-import { manifestFor } from "./gmail-client.js";
+import { releaseConfig } from "./shared.js";
 import "./sdk.js";
 const files = [
   "activity.css",
@@ -30,6 +30,7 @@ const files = [
   "InboxSDK-LICENSE.txt",
   "integration.js",
   "live.js",
+  "oauth.js",
   "pageWorld.js",
   "pairing.js",
   "rows.js",
@@ -38,14 +39,22 @@ const files = [
   "setup.js",
   "theme.css",
 ];
-const manifest = manifestFor(null);
+const mode = process.argv[2]?.replace(/^--/, "");
+if (mode && !["store", "beta"].includes(mode))
+  throw Error("Expected --store or --beta");
+const { manifest, extensionId } = releaseConfig(mode);
+const optional = ["https://*.workers.dev/*"];
+if (mode) optional.push("https://gmail.googleapis.com/*");
 if (
-  manifest.oauth2 ||
-  manifest.permissions.includes("identity") ||
+  !!manifest.oauth2 !== !!mode ||
+  manifest.permissions.includes("identity") !== !!mode ||
+  (mode &&
+    manifest.oauth2.scopes.join() !==
+      "https://www.googleapis.com/auth/gmail.metadata") ||
   manifest.host_permissions.join() !== "https://mail.google.com/*" ||
-  manifest.optional_host_permissions.join() !== "https://*.workers.dev/*"
+  manifest.optional_host_permissions.join() !== optional.join()
 )
-  throw Error("Unexpected manifest permissions");
+  throw Error("Unexpected permissions");
 mkdirSync("dist", { recursive: true });
 const dir = mkdtempSync(resolve("dist/release-"));
 try {
@@ -59,14 +68,22 @@ try {
       )
     )
       throw Error("Check release for local settings in " + name);
-    copyFileSync(src, join(dir, name));
+    if (name === "oauth.js" && extensionId) {
+      const pinned = text.replace(
+        "export const expectedId = null;",
+        "export const expectedId = " + JSON.stringify(extensionId) + ";",
+      );
+      if (pinned === text) throw Error("Missing shared client ID guard.");
+      writeFileSync(join(dir, name), pinned);
+    } else copyFileSync(src, join(dir, name));
   }
   copyFileSync("LICENSE", join(dir, "LICENSE.txt"));
   writeFileSync(
     join(dir, "manifest.json"),
     JSON.stringify(manifest, null, 2) + "\n",
   );
-  const name = "Quietpost-" + manifest.version + "-chrome.zip";
+  const name =
+    "Quietpost-" + manifest.version + "-" + (mode || "chrome") + ".zip";
   execFileSync("zip", ["-Xq", name, "manifest.json", "LICENSE.txt", ...files], {
     cwd: dir,
   });

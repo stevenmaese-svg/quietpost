@@ -70,7 +70,7 @@ test(
         load("wrangler.jsonc").d1_databases[0].database_id,
         "mock-db",
       );
-      assert.equal(load("extension/manifest.json").version, "1.6.0");
+      assert.equal(load("extension/manifest.json").version, "1.7.0");
       assert.deepEqual(load("extension/manifest.json").host_permissions, [
         "https://mail.google.com/*",
       ]);

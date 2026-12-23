@@ -1,3 +1,4 @@
+import { oauthState } from "./oauth.js";
 import {
   GmailError,
   GMAIL_HOST,
@@ -19,7 +20,7 @@ export function gmailSync(chrome, serialize) {
   let active = null;
   const manifest = chrome.runtime.getManifest();
   const configured =
-    !!manifest.oauth2?.client_id &&
+    oauthState(chrome.runtime).configured &&
     manifest.oauth2.scopes?.length === 1 &&
     manifest.oauth2.scopes[0] === GMAIL_SCOPE;
   async function schedule() {

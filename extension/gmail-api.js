@@ -164,15 +164,22 @@ export async function readGmail({
         interactive: prompt,
         scopes: [GMAIL_SCOPE],
       });
-    } catch {
+    } catch (error) {
+      // Map only familiar cases. Never persist or relay raw identity errors.
+      if (/not signed in|sign in to chrome/i.test(error?.message))
+        fail("signin");
+      if (
+        /user (?:did not approve|cancelled|canceled|denied)/i.test(
+          error?.message,
+        )
+      )
+        fail("cancelled");
       fail("auth");
     }
     token = result?.token;
-    if (
-      !token ||
-      (result.grantedScopes && !result.grantedScopes.includes(GMAIL_SCOPE))
-    )
-      fail("auth");
+    if (!token) fail("auth");
+    if (result.grantedScopes && !result.grantedScopes.includes(GMAIL_SCOPE))
+      fail("scope");
     const profile = await get("profile", [["fields", "emailAddress"]]);
     if (profile.emailAddress?.toLowerCase() !== scope) fail("mismatch");
     const updates = [];

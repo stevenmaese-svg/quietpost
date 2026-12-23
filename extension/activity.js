@@ -1,3 +1,4 @@
+import { oauthState } from "./oauth.js";
 import { summary, defaults, names, withGmail } from "./filter.js";
 const $ = (id) => document.getElementById(id);
 const el = (tag, text, cls) => {
@@ -354,10 +355,16 @@ $("footer").onchange = () =>
 let mailAccount,
   busy = false,
   issue = "";
+const oauth = oauthState(chrome.runtime);
 const failures = {
+  cancelled: "Google sign-in was canceled. Choose Connect Gmail to try again.",
+  signin: "Sign in to Chrome with this Gmail account, then try again.",
+  scope: "Choose the read-only Gmail metadata permission to enable sync.",
   mismatch:
     "The signed-in Chrome account differs from this Gmail account. Use the matching Chrome profile.",
-  auth: "Google access is unavailable. Check this Chrome profile’s sign-in, your Google project’s audience and test users, and that its client matches this extension ID. Then reconnect.",
+  auth: oauth.shared
+    ? "Google access was unavailable. Use the matching Chrome profile. During testing, only accounts on the tester list can connect."
+    : "Google access is unavailable. Check this Chrome profile’s sign-in, your Google project’s audience and test users, and that its client matches this extension ID. Then reconnect.",
   expired: "Google access expired. Reconnect Gmail.",
   denied:
     "Google declined the request. Check the Gmail API, test users and Workspace policy.",
@@ -369,14 +376,18 @@ const failures = {
   off: "Sync is off.",
 };
 function drawMail() {
-  const configured = !!chrome.runtime.getManifest().oauth2?.client_id;
+  const { configured, shared, wrongId } = oauth;
   const active = state.mailbox,
     other = active && active.scope !== mailAccount;
   const current = other ? null : active,
     problem = issue || current?.error;
   const reconnect = problem && !["offline", "quota", "busy"].includes(problem);
   $("mailAccount").textContent = mailAccount;
-  $("mailSetup").hidden = configured;
+  $("mailSetup").hidden = configured || shared;
+  $("mailShared").hidden = !shared;
+  $("mailShared").textContent = wrongId
+    ? "This copy’s extension ID does not match the registered app. Install the official build to connect Gmail."
+    : "Quietpost uses Vibeformance’s Google app. Sign in with the account shown above. No Google Cloud setup is needed. During testing, access is limited to invited accounts.";
   $("extensionId").textContent = chrome.runtime.id;
   $("mailBadge").textContent = !configured
     ? "Setup needed"

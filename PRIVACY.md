@@ -1,6 +1,6 @@
 # Quietpost privacy policy
 
-Version 1.6.0 · December 2026
+Version 1.7.0 · December 2026
 
 Quietpost shows possible email opens and follow-up activity to the sender. It runs in desktop Chrome and connects to a Cloudflare deployment that the person installing it controls. The project maintainers operate no central account, tracking endpoint or analytics service for this edition.
 
@@ -18,7 +18,7 @@ The extension sends the owner key over HTTPS to the selected Worker to authorize
 
 ## Optional Google access
 
-The standard store package does not request Google OAuth. Source users can configure their own Google client and authorize read-only Gmail metadata access. The extension verifies the mailbox and reads IDs, labels, dates and selected headers for eligible tracked conversations to match sent copies, replies and possible delivery failures. Chrome manages the OAuth token. The extension calls Google directly and retains only local associations, outcomes and timestamps. It does not request message bodies through the API or send Gmail API data or credentials to the tracking Worker. Disconnect in Gmail sync to remove local API observations and cached authorization. You can also [revoke Google access](https://myaccount.google.com/connections).
+Gmail sync is off by default. The shared edition offers Vibeformance’s Quietpost OAuth application. Independent source users may supply their own Google client. The tracking-only edition has no Google sign-in. Connecting grants read-only access to Gmail metadata, including headers and labels across the mailbox. Quietpost limits its requests to the profile email address and eligible tracked messages and threads from the past 30 days. The extension verifies the mailbox and reads IDs, labels, dates and selected headers for eligible tracked conversations to match sent copies, replies and possible delivery failures. The requested headers include From, Subject, Message-ID, In-Reply-To, Auto-Submitted and Content-Type. Chrome manages the OAuth token. Google processes requests and may show aggregate API usage and errors to the application operator. The extension calls Google directly and retains only local associations, outcomes and timestamps. It does not request message bodies through the API or send Gmail API data or credentials to the tracking Worker. Sync runs approximately every five minutes while Chrome is running and eligible records exist. Disconnect in Gmail sync to remove local API observations and cached authorization. You can also [revoke Google access](https://myaccount.google.com/connections).
 
 Quietpost's use and transfer of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including its Limited Use requirements. Quietpost does not sell data or use it for ads, profiling or model training.
 
